@@ -60,7 +60,7 @@ export default function Hero({ onNavigate }) {
                 Get in touch
               </button>
               <a
-                href="/Nguyen's SWE Resume.pdf"
+                href="/Nguyen's SWE Resume 2.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-secondary"
