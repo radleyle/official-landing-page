@@ -6,6 +6,13 @@ import {
 const MAX_MESSAGES = 20;
 const MAX_HISTORY = 10;
 
+// OpenRouter tries these in order, so one retired model doesn't take the chat down.
+const DEFAULT_MODELS = [
+  "google/gemini-3.1-flash-lite",
+  "openai/gpt-4.1-mini",
+  "anthropic/claude-haiku-4.5",
+];
+
 export async function POST(request) {
   const apiKey = process.env.OPENROUTER_API_KEY;
 
@@ -58,8 +65,9 @@ export async function POST(request) {
   }
 
   const context = buildPortfolioContext();
-  const model =
-    process.env.PORTFOLIO_CHAT_MODEL || "google/gemini-2.5-flash";
+  const models = [
+    ...new Set([process.env.PORTFOLIO_CHAT_MODEL, ...DEFAULT_MODELS].filter(Boolean)),
+  ].slice(0, 3);
 
   try {
     const res = await fetch("https://openrouter.ai/api/v1/chat/completions", {
@@ -72,7 +80,7 @@ export async function POST(request) {
         "X-Title": "Nguyen Le Portfolio",
       },
       body: JSON.stringify({
-        model,
+        models,
         messages: [
           {
             role: "system",
