@@ -4,26 +4,32 @@ import { useState } from "react";
 import Image from "next/image";
 import { education } from "../../lib/education";
 
-function SchoolLogo({ logo, initials, school }) {
+function SchoolLogo({ logo, logoInset, initials, school }) {
   const [failed, setFailed] = useState(false);
 
   if (!logo || failed) {
     return (
-      <div className="w-20 h-20 md:w-24 md:h-24 flex items-center justify-center shrink-0">
+      <div className="w-16 h-16 md:w-20 md:h-20 flex items-center justify-center shrink-0">
         <span className="text-sm font-mono text-muted">{initials}</span>
       </div>
     );
   }
 
   return (
-    <div className="relative w-20 h-20 md:w-24 md:h-24 shrink-0">
-      <Image
-        src={logo}
-        alt={`${school} logo`}
-        fill
-        className="object-contain"
-        onError={() => setFailed(true)}
-      />
+    <div
+      className={`relative w-16 h-16 md:w-20 md:h-20 shrink-0 ${
+        logoInset ? "p-1.5 md:p-2" : ""
+      }`}
+    >
+      <div className="relative w-full h-full">
+        <Image
+          src={logo}
+          alt={`${school} logo`}
+          fill
+          className="object-contain"
+          onError={() => setFailed(true)}
+        />
+      </div>
     </div>
   );
 }
@@ -51,6 +57,7 @@ export default function EducationSection() {
               <div className="flex gap-6 md:gap-8 items-start">
                 <SchoolLogo
                   logo={item.logo}
+                  logoInset={item.logoInset}
                   initials={item.initials}
                   school={item.school}
                 />

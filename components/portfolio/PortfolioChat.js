@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { FiMessageCircle, FiSend, FiX } from "react-icons/fi";
 
 const SUGGESTED_PROMPTS = [
-  "What's Nguyen's current role?",
+  "What did he build at Astrio?",
   "Summarize his top projects",
   "What research has he published?",
   "What's his full-stack experience?",
@@ -23,6 +23,7 @@ export default function PortfolioChat() {
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState(null);
+  const [nearBottom, setNearBottom] = useState(false);
   const messagesEndRef = useRef(null);
   const inputRef = useRef(null);
 
@@ -32,6 +33,21 @@ export default function PortfolioChat() {
       inputRef.current?.focus();
     }
   }, [isOpen, messages, isLoading]);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const distanceFromBottom =
+        document.documentElement.scrollHeight - window.scrollY - window.innerHeight;
+      setNearBottom(distanceFromBottom < 900);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (e) => {
@@ -191,7 +207,9 @@ export default function PortfolioChat() {
 
       <button
         onClick={() => setIsOpen((prev) => !prev)}
-        className={`flex items-center gap-2 px-4 py-3 rounded-full border shadow-lg transition-all duration-200 ${
+        className={`flex items-center justify-center gap-2 min-w-12 min-h-12 p-3 rounded-full border shadow-lg transition-all duration-200 ${
+          !isOpen && !nearBottom ? "sm:px-4" : ""
+        } ${
           isOpen
             ? "bg-white/[0.06] border-border text-muted hover:text-foreground"
             : "bg-[#0c0c0e]/90 border-border text-foreground hover:border-accent/30 hover:bg-white/[0.05] backdrop-blur-md"
@@ -200,8 +218,10 @@ export default function PortfolioChat() {
         aria-expanded={isOpen}
       >
         <FiMessageCircle size={18} className={isOpen ? "" : "text-accent"} />
-        {!isOpen && (
-          <span className="text-sm font-medium pr-0.5">Ask about my work</span>
+        {!isOpen && !nearBottom && (
+          <span className="hidden sm:inline text-sm font-medium pr-0.5">
+            Ask about my work
+          </span>
         )}
       </button>
     </div>

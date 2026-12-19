@@ -92,8 +92,26 @@ export default function GitHubActivity() {
 
         <div className="card p-6 md:p-8">
           {loading ? (
-            <div className="h-28 flex items-center justify-center text-sm text-muted">
-              Loading activity…
+            <div className="space-y-4 animate-pulse" aria-busy="true" aria-label="Loading GitHub activity">
+              <div className="space-y-1">
+                <div className="h-5 w-56 rounded bg-white/[0.06]" />
+                <div className="h-4 w-44 rounded bg-white/[0.04]" />
+              </div>
+              <div className="overflow-hidden pb-2">
+                <div className="flex gap-[3px] min-w-max">
+                  {Array.from({ length: 53 }, (_, weekIndex) => (
+                    <div key={weekIndex} className="flex flex-col gap-[3px]">
+                      {Array.from({ length: 7 }, (_, dayIndex) => (
+                        <div
+                          key={dayIndex}
+                          className="w-[11px] h-[11px] rounded-sm bg-white/[0.04]"
+                        />
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="h-[11px]" />
             </div>
           ) : weeks.length === 0 ? (
             <div className="text-sm text-muted">

@@ -10,8 +10,6 @@ import {
 } from "../../lib/highlights";
 import FadeIn from "./FadeIn";
 
-const MAX_TAGS = 4;
-
 function sortProjects(projects) {
   return [...projects].sort((a, b) => {
     const aIndex = PROJECT_DISPLAY_ORDER.indexOf(a.id);
@@ -38,8 +36,6 @@ export default function ProjectsSection() {
         <div className="space-y-6">
           {projects.map((project, index) => {
             const isLowPriority = LOW_PRIORITY_PROJECT_IDS.includes(project.id);
-            const visibleTech = project.technologies.slice(0, MAX_TAGS);
-            const extraTech = project.technologies.length - MAX_TAGS;
 
             return (
               <FadeIn key={project.id} delay={index * 0.06}>
@@ -47,7 +43,7 @@ export default function ProjectsSection() {
                   href={`/projects/${project.id}`}
                   className={`${isLowPriority ? "card-muted" : "card"} group block p-6 md:p-8`}
                 >
-                  <div className="grid md:grid-cols-[1fr_200px] gap-8 items-start">
+                  <div className="grid md:grid-cols-[1fr_320px] gap-8 items-start">
                     <div className="space-y-4">
                       <div className="flex flex-wrap items-center gap-3">
                         {project.label && (
@@ -67,18 +63,15 @@ export default function ProjectsSection() {
                       {project.impact && (
                         <p className="impact-line">{project.impact}</p>
                       )}
-                      <p className="text-muted leading-relaxed line-clamp-2">
+                      <p className="text-muted leading-relaxed">
                         {project.shortDescription}
                       </p>
                       <div className="flex flex-wrap gap-2">
-                        {visibleTech.map((tech) => (
+                        {project.technologies.map((tech) => (
                           <span key={tech} className="tag">
                             {tech}
                           </span>
                         ))}
-                        {extraTech > 0 && (
-                          <span className="tag">+{extraTech} more</span>
-                        )}
                       </div>
                     </div>
 
@@ -86,8 +79,9 @@ export default function ProjectsSection() {
                       <div className="relative aspect-video rounded-xl overflow-hidden border border-border bg-white/[0.02]">
                         <Image
                           src={project.image}
-                          alt={project.title}
+                          alt={`Screenshot of ${project.title}`}
                           fill
+                          sizes="(min-width: 768px) 320px, 100vw"
                           className="object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                       </div>

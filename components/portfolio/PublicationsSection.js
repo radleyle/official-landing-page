@@ -69,7 +69,7 @@ export default function PublicationsSection() {
                     <div className="relative aspect-[4/3] rounded-xl overflow-hidden border border-border bg-white/[0.02]">
                       <Image
                         src={pub.image}
-                        alt={pub.title}
+                        alt={`Figure from "${pub.title}"`}
                         fill
                         className="object-cover transition-transform duration-500 group-hover:scale-105"
                       />

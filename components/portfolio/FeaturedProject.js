@@ -31,7 +31,7 @@ export default function FeaturedProject() {
                 {project.image ? (
                   <Image
                     src={project.image}
-                    alt={project.title}
+                    alt={`Screenshot of ${project.title}`}
                     fill
                     className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                   />

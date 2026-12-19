@@ -32,7 +32,8 @@ export default function ContactSection() {
           <p className="section-label">Get in touch</p>
           <h2 className="section-title">Contact</h2>
           <p className="text-muted mt-4 max-w-xl">
-            Open to internships, research collaborations, and interesting projects.
+            Open to new-grad software engineering roles starting Summer 2027, plus research
+            collaborations.
           </p>
         </div>
 

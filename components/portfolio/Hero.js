@@ -9,6 +9,12 @@ const socialLinks = [
   { href: "mailto:radleyle1507@gmail.com", icon: FiMail, label: "Email" },
 ];
 
+const stats = [
+  { value: "10+", label: "Projects" },
+  { value: "1", label: "ICML publication" },
+  { value: "2nd", label: "Harvard OpenBio Datathon" },
+];
+
 export default function Hero({ onNavigate }) {
   return (
     <section id="home" className="min-h-[88vh] flex items-center pt-16">
@@ -16,10 +22,10 @@ export default function Hero({ onNavigate }) {
         <div className="grid lg:grid-cols-[1.2fr_0.8fr] gap-12 lg:gap-16 items-center">
           <div className="space-y-7">
             <div className="space-y-3">
-              <p className="section-label">Portfolio · 2026</p>
+              <p className="section-label">Portfolio</p>
               <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-border text-xs text-muted">
                 <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-                SWE Intern @ Astrio
+                Open to new-grad roles · Summer 2027
               </span>
             </div>
 
@@ -33,23 +39,17 @@ export default function Hero({ onNavigate }) {
               <p className="text-lg text-muted max-w-xl leading-relaxed">
                 Computer Science student at Bucknell University passionate about AI research
                 and full-stack engineering. I&apos;ve shipped production apps across the stack, conducted ML research
-                on biomass gassification, and published at ICML VecDB Workshop.
+                on biomass gasification, and published at ICML VecDB Workshop.
               </p>
             </div>
 
             <div className="flex flex-wrap gap-8 text-sm">
-              <div>
-                <div className="font-mono text-foreground">3.5</div>
-                <div className="text-muted">GPA</div>
-              </div>
-              <div>
-                <div className="font-mono text-foreground">10+</div>
-                <div className="text-muted">Projects</div>
-              </div>
-              <div>
-                <div className="font-mono text-foreground">1</div>
-                <div className="text-muted">Publication</div>
-              </div>
+              {stats.map((stat) => (
+                <div key={stat.label}>
+                  <div className="font-mono text-foreground">{stat.value}</div>
+                  <div className="text-muted">{stat.label}</div>
+                </div>
+              ))}
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
@@ -60,7 +60,7 @@ export default function Hero({ onNavigate }) {
                 Get in touch
               </button>
               <a
-                href="/Nguyen's SWE Resume 2.pdf"
+                href="/Nguyen's SWE Resume 7.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-secondary"
@@ -69,7 +69,7 @@ export default function Hero({ onNavigate }) {
               </a>
             </div>
 
-            <div className="flex items-center gap-4 pt-1">
+            <div className="flex items-center gap-1 -ml-3">
               {socialLinks.map((link) => (
                 <a
                   key={link.label}
@@ -77,7 +77,7 @@ export default function Hero({ onNavigate }) {
                   target={link.href.startsWith("mailto") ? undefined : "_blank"}
                   rel="noopener noreferrer"
                   aria-label={link.label}
-                  className="text-muted hover:text-accent transition-colors"
+                  className="inline-flex items-center justify-center w-11 h-11 rounded-lg text-muted hover:text-accent hover:bg-white/[0.04] transition-colors"
                 >
                   <link.icon size={20} />
                 </a>
@@ -89,9 +89,10 @@ export default function Hero({ onNavigate }) {
             <div className="relative w-72 h-72 md:w-80 md:h-80 rounded-2xl overflow-hidden border border-border">
               <Image
                 src="/images/linkedinpfp.png"
-                alt="Nguyen Le"
+                alt="Portrait of Nguyen Le"
                 fill
-                className="object-cover"
+                sizes="(min-width: 768px) 320px, 288px"
+                className="object-cover object-[50%_25%] brightness-[1.15] contrast-[1.05]"
                 priority
               />
             </div>

@@ -9,6 +9,7 @@ import ProjectsSection from "../components/portfolio/ProjectsSection";
 import ExperienceSection from "../components/portfolio/ExperienceSection";
 import EducationSection from "../components/portfolio/EducationSection";
 import PublicationsSection from "../components/portfolio/PublicationsSection";
+import AwardsSection from "../components/portfolio/AwardsSection";
 import GitHubActivity from "../components/portfolio/GitHubActivity";
 import SkillsSection from "../components/portfolio/SkillsSection";
 import ContactSection from "../components/portfolio/ContactSection";
@@ -37,15 +38,15 @@ export default function Home() {
       <FeaturedProject />
       <ProjectsSection />
       <PublicationsSection />
+      <AwardsSection />
       <EducationSection />
       <GitHubActivity />
       <SkillsSection />
       <ContactSection />
 
-      <footer className="border-t border-border py-8">
-        <div className="section-container flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted">
-          <span>© {new Date().getFullYear()} Nguyen Le</span>
-          <span className="font-mono text-xs">Built with Next.js</span>
+      <footer className="border-t border-border pt-8 pb-28">
+        <div className="section-container text-sm text-muted">
+          <span suppressHydrationWarning>© {new Date().getFullYear()} Nguyen Le</span>
         </div>
       </footer>
     </main>
