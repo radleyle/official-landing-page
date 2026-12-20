@@ -31,13 +31,13 @@ export default function Hero({ onNavigate }) {
 
             <div className="space-y-4">
               <h1 className="text-4xl md:text-6xl font-semibold tracking-tight leading-[1.1]">
-                Nguyen Le
+                Radley Le
               </h1>
               <p className="text-sm font-mono text-muted">
                 Full-Stack Developer · AI/ML Engineer · ICML Author
               </p>
               <p className="text-lg text-muted max-w-xl leading-relaxed">
-                Computer Science student at Bucknell University passionate about AI research
+                Hi, I'm Radley Le (Lê Xuân Nguyên), a Computer Science student at Bucknell University passionate about AI research
                 and full-stack engineering. I&apos;ve shipped production apps across the stack, conducted ML research
                 on biomass gasification, and published at ICML VecDB Workshop.
               </p>
