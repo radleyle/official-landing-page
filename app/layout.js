@@ -15,27 +15,26 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Nguyen Le - Portfolio",
+  title: "Radley Le - Portfolio",
   description:
     "Computer Science student at Bucknell University passionate about AI research and full-stack development. Published researcher with hands-on experience in machine learning, web development, and collaborative software engineering.",
   keywords:
-    "Nguyen Le, Portfolio, Computer Science, AI Research, Full Stack Developer, Bucknell University, Machine Learning, Web Development",
-  authors: [{ name: "Nguyen Le" }],
-  creator: "Nguyen Le",
+    "Radley Le, Nguyen Le, Lê Xuân Nguyên, Portfolio, Computer Science, AI Research, Full Stack Developer, Bucknell University, Machine Learning, Web Development",
+  authors: [{ name: "Radley Le" }],
+  creator: "Radley Le",
   openGraph: {
-    title: "Nguyen Le - Portfolio",
+    title: "Radley Le - Portfolio",
     description:
       "Computer Science student at Bucknell University passionate about AI research and full-stack development.",
     type: "website",
     locale: "en_US",
-    siteName: "Nguyen Le Portfolio",
+    siteName: "Radley Le Portfolio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Nguyen Le - Portfolio",
+    title: "Radley Le - Portfolio",
     description:
       "Computer Science student at Bucknell University passionate about AI research and full-stack development.",
-    creator: "@your_twitter_handle",
   },
   robots: {
     index: true,

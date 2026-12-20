@@ -12,7 +12,7 @@ const navItems = [
   { id: "contact", label: "Contact" },
 ];
 
-const RESUME_HREF = "/Nguyen's SWE Resume 7.pdf";
+const RESUME_HREF = "/Radley's SWE Resume 7.pdf";
 
 export default function Navbar({ onNavigate }) {
   const [scrolled, setScrolled] = useState(false);
@@ -51,7 +51,7 @@ export default function Navbar({ onNavigate }) {
           onClick={() => navigate("home")}
           className="text-sm font-medium text-foreground hover:text-accent transition-colors"
         >
-          Nguyen Le
+          Radley Le
         </button>
 
         <div className="hidden md:flex items-center gap-8">

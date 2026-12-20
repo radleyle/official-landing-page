@@ -60,7 +60,7 @@ export default function Hero({ onNavigate }) {
                 Get in touch
               </button>
               <a
-                href="/Nguyen's SWE Resume 7.pdf"
+                href="/Radley's SWE Resume 7.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn-secondary"
@@ -89,7 +89,7 @@ export default function Hero({ onNavigate }) {
             <div className="relative w-72 h-72 md:w-80 md:h-80 rounded-2xl overflow-hidden border border-border">
               <Image
                 src="/images/linkedinpfp.png"
-                alt="Portrait of Nguyen Le"
+                alt="Portrait of Radley Le"
                 fill
                 sizes="(min-width: 768px) 320px, 288px"
                 className="object-cover object-[50%_25%] brightness-[1.15] contrast-[1.05]"

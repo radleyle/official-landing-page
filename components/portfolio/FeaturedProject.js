@@ -4,7 +4,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { getProjectById } from "../../lib/projects";
 import { FEATURED_PROJECT_ID } from "../../lib/highlights";
-import { FiArrowRight } from "react-icons/fi";
+import { FiArrowRight, FiExternalLink, FiGithub } from "react-icons/fi";
 import FadeIn from "./FadeIn";
 
 export default function FeaturedProject() {
@@ -22,10 +22,7 @@ export default function FeaturedProject() {
         </FadeIn>
 
         <FadeIn delay={0.08}>
-          <Link
-            href={`/projects/${project.id}`}
-            className="card-featured group block overflow-hidden"
-          >
+          <div className="card-featured group relative overflow-hidden">
             <div className="grid lg:grid-cols-2">
               <div className="relative aspect-[4/3] lg:aspect-auto lg:min-h-[320px] border-b lg:border-b-0 lg:border-r border-border">
                 {project.image ? (
@@ -52,7 +49,13 @@ export default function FeaturedProject() {
                     <span className="tag-accent">{project.label}</span>
                   )}
                   <h3 className="text-2xl font-medium text-foreground group-hover:text-accent transition-colors">
-                    {project.title}
+                    {/* Stretched link: the whole card opens the project page */}
+                    <Link
+                      href={`/projects/${project.id}`}
+                      className="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none focus-visible:after:rounded-2xl focus-visible:after:ring-2 focus-visible:after:ring-accent"
+                    >
+                      {project.title}
+                    </Link>
                   </h3>
                   {project.status && <span className="tag">{project.status}</span>}
                 </div>
@@ -69,16 +72,40 @@ export default function FeaturedProject() {
                     </span>
                   ))}
                 </div>
-                <span className="inline-flex items-center gap-2 text-sm text-accent">
-                  View project
-                  <FiArrowRight
-                    className="transition-transform group-hover:translate-x-1"
-                    size={16}
-                  />
-                </span>
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <span className="inline-flex items-center gap-2 text-sm text-accent mr-2">
+                    View project
+                    <FiArrowRight
+                      className="transition-transform group-hover:translate-x-1"
+                      size={16}
+                    />
+                  </span>
+                  {project.demoUrl && (
+                    <a
+                      href={project.demoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-secondary relative z-10 px-4 py-2"
+                    >
+                      <FiExternalLink size={14} />
+                      Live site
+                    </a>
+                  )}
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-secondary relative z-10 px-4 py-2"
+                    >
+                      <FiGithub size={14} />
+                      GitHub
+                    </a>
+                  )}
+                </div>
               </div>
             </div>
-          </Link>
+          </div>
         </FadeIn>
       </div>
     </section>

@@ -77,7 +77,7 @@ export async function POST(request) {
         "Content-Type": "application/json",
         "HTTP-Referer":
           process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
-        "X-Title": "Nguyen Le Portfolio",
+        "X-Title": "Radley Le Portfolio",
       },
       body: JSON.stringify({
         models,

@@ -46,7 +46,7 @@ export default function Home() {
 
       <footer className="border-t border-border pt-8 pb-28">
         <div className="section-container text-sm text-muted">
-          <span suppressHydrationWarning>© {new Date().getFullYear()} Nguyen Le</span>
+          <span suppressHydrationWarning>© {new Date().getFullYear()} Radley Le</span>
         </div>
       </footer>
     </main>

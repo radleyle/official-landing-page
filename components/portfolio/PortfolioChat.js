@@ -14,7 +14,7 @@ const SUGGESTED_PROMPTS = [
 const WELCOME_MESSAGE = {
   role: "assistant",
   content:
-    "Ask me about Nguyen's experience, projects, research, or tech stack. I answer from his portfolio only.",
+    "Ask me about Radley's experience, projects, research, or tech stack. I answer from his portfolio only.",
 };
 
 export default function PortfolioChat() {
@@ -105,7 +105,7 @@ export default function PortfolioChat() {
         {isOpen && (
           <motion.div
             role="dialog"
-            aria-label="Ask about Nguyen's portfolio"
+            aria-label="Ask about Radley's portfolio"
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 8 }}
