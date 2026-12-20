@@ -37,7 +37,7 @@ export default function Hero({ onNavigate }) {
                 Full-Stack Developer · AI/ML Engineer · ICML Author
               </p>
               <p className="text-lg text-muted max-w-xl leading-relaxed">
-                Hi, I'm Radley Le (Lê Xuân Nguyên), a Computer Science student at Bucknell University passionate about AI research
+                Hi, I&apos;m Radley Le (Lê Xuân Nguyên), a Computer Science student at Bucknell University passionate about AI research
                 and full-stack engineering. I&apos;ve shipped production apps across the stack, conducted ML research
                 on biomass gasification, and published at ICML VecDB Workshop.
               </p>

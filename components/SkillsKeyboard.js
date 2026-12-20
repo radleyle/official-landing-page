@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { FiGithub } from "react-icons/fi";
 import {
@@ -124,7 +125,9 @@ function SkillKey({ name, active, onActivate, onDeactivate }) {
       onClick={() => onActivate(name)}
     >
       {image ? (
-        <img src={image} alt="" className="w-[65%] h-[65%] object-contain" />
+        <span className="relative w-[65%] h-[65%]">
+          <Image src={image} alt="" fill sizes="64px" className="object-contain" />
+        </span>
       ) : (
         <Icon size="55%" style={{ color }} aria-hidden="true" />
       )}
